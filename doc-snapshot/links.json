@@ -1,0 +1,71 @@
+{
+ "root": "vue/ms-agent-python",
+ "savedAt": "2026-12-10",
+ "pages": {
+  "/vue/ms-agent-python/telemetry": [],
+  "/vue/ms-agent-python": [
+   "/vue/ms-agent-python/backend/copilot-runtime",
+   "/vue/ms-agent-python/inspector"
+  ],
+  "/vue/ms-agent-python/build-with-agents": [],
+  "/vue/ms-agent-python/multi-agent/subagents": [
+   "/vue/ms-agent-python/shared-state",
+   "/vue/ms-agent-python/shared-state/streaming"
+  ],
+  "/vue/ms-agent-python/webmcp": [
+   "/vue/ms-agent-python/frontend-tools"
+  ],
+  "/vue/ms-agent-python/frontend-tools": [],
+  "/vue/ms-agent-python/community-frameworks": [],
+  "/vue/ms-agent-python/prebuilt-components": [],
+  "/vue/ms-agent-python/custom-look-and-feel/headless-ui": [],
+  "/vue/ms-agent-python/prebuilt-components/copilot-threads-drawer": [],
+  "/vue/ms-agent-python/headless-threads": [
+   "/vue/ms-agent-python/intelligence/quickstart",
+   "/vue/ms-agent-python/intelligence/self-hosting",
+   "/vue/ms-agent-python/intelligence/threads-explained",
+   "/vue/ms-agent-python/threads-import"
+  ],
+  "/vue/ms-agent-python/generative-ui/mcp-apps": [],
+  "/vue/ms-agent-python/generative-ui/tool-based": [],
+  "/vue/ms-agent-python/shared-state": [],
+  "/vue/ms-agent-python/generative-ui/tool-rendering": [],
+  "/vue/ms-agent-python/generative-ui/state-rendering": [],
+  "/vue/ms-agent-python/shared-state/rendering-in-app": [],
+  "/vue/ms-agent-python/shared-state/streaming": [],
+  "/vue/ms-agent-python/shared-state/agent-readonly": [],
+  "/vue/ms-agent-python/human-in-the-loop": [],
+  "/vue/ms-agent-python/human-in-the-loop/useInterrupt": [
+   "/vue/ms-agent-python/human-in-the-loop"
+  ],
+  "/vue/ms-agent-python/human-in-the-loop/headless": [
+   "/vue/ms-agent-python/human-in-the-loop/useInterrupt"
+  ],
+  "/vue/ms-agent-python/agent-app-context": [
+   "/vue/ms-agent-python/quickstart"
+  ],
+  "/vue/ms-agent-python/inspector": [
+   "/vue/ms-agent-python/AG-UI-Streams",
+   "/vue/ms-agent-python/agent-config",
+   "/vue/ms-agent-python/agentic-protocols/ag-ui",
+   "/vue/ms-agent-python/backend/copilot-runtime",
+   "/vue/ms-agent-python/backend/runtime-endpoints",
+   "/vue/ms-agent-python/frontend-tools",
+   "/vue/ms-agent-python/headless-threads",
+   "/vue/ms-agent-python/intelligence/learned-skills",
+   "/vue/ms-agent-python/intelligence/overview",
+   "/vue/ms-agent-python/intelligence/quickstart",
+   "/vue/ms-agent-python/learning",
+   "/vue/ms-agent-python/quickstart",
+   "/vue/ms-agent-python/shared-state",
+   "/vue/ms-agent-python/shared-state/agent-readonly",
+   "/vue/ms-agent-python/troubleshooting/debug-mode",
+   "/vue/ms-agent-python/vs-code-extension"
+  ],
+  "/vue/ms-agent-python/vs-code-extension": [
+   "/vue/ms-agent-python/troubleshooting/event-inspector"
+  ],
+  "/vue/ms-agent-python/human-in-the-loop/governed-actions": [],
+  "/vue/ms-agent-python/custom-look-and-feel/slots": []
+ }
+}

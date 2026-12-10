@@ -1,0 +1,49 @@
+# Findings: CopilotKit docs, Microsoft Agent Framework (Python) + Vue
+
+Open doc defects for https://docs.copilotkit.ai/vue/ms-agent-python (Vue 3 + Vite frontend, Microsoft Agent Framework Python backend). Page statuses come from the team QA doc (`team-testing-doc.docx`, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner. No probes were run to set statuses.
+Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, vue 3.5.46, vite 8.3.8, zod 4.6.7; agent-framework-core 1.26.0, agent-framework-ag-ui 1.8.1, agent-framework-openai 1.18.2, ag-ui-protocol 0.1.22, fastapi 0.162.7, uvicorn 0.56.0; Python 3.13.15, Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home Single Language. Docs: https://docs.copilotkit.ai/vue/ms-agent-python (snapshot 2026-12-10).
+
+## Dev blockers
+
+### [Tool Call Rendering](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/tool-rendering)
+**#1 Team doc: ❌ Not Working.**
+- **Doc:** the backend block (`src/agents/agent.py`) starts with `from tools import (get_weather_impl, query_data_impl, ...)`, but no `tools` module appears anywhere on the page. It defines `STATE_SCHEMA`, `PREDICT_STATE_CONFIG` and three tools, but never builds or serves an agent. The Vue `WeatherToolCard.vue` reads `parameters.city` and registers `z.object({ city: z.string() })`, while the backend `get_weather` takes `location`.
+- **Result:** team doc: not working. **Confirmed by harness:** the agent only imports with an ADDED `backend/tools.py` and an ADDED `create_tool_rendering_agent`.
+
+### [State Rendering](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/state-rendering)
+**#2 Team doc: ❌ Not Working.**
+- **Doc:** the Vue panel reads `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number };`. The agent the page shows (`shared_state_streaming.py`, `PREDICT_STATE_CONFIG` → `document`) only ever writes `document`, and it uses `instructions=SYSTEM_PROMPT`, which the page never defines.
+- **Result:** team doc: not working. The UI's state keys are never written by the agent shown.
+
+### [Render agent state in your app](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/rendering-in-app)
+**#3 Team doc: ❌ Not working.**
+- **Doc:** "Ask the agent to mark the prototype item as done. The item's `data-done` changes to `true` on the canvas without a page reload." The page shows only the Vue canvas. For the agent it says "the same agent" and links Shared State, whose agent writes only `notes` (via `set_notes`).
+- **Result:** team doc: not working. No agent on either page writes the canvas's `items`.
+
+### [State Streaming](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/streaming)
+**#4 Team doc: ❌ Not Working.**
+- **Doc:** `create_shared_state_streaming_agent` passes `instructions=SYSTEM_PROMPT,  # tells the model to call write_document`; `SYSTEM_PROMPT` is never shown.
+- **Result:** team doc: not working.
+
+### [Agent Read-Only Context](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/agent-readonly)
+**#5 Team doc: ❌ Not Working.**
+- **Doc:** "Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangChain agent adds the entries through `CopilotKitMiddleware`." The page shows no Microsoft Agent Framework code that reads the context.
+- **Result:** team doc: not working.
+
+## Minor notes
+
+- **#6** Quickstart / all pages: the Vue quickstart sets up only `BuiltInAgent` (its callout says to use "your framework's quickstart" for an existing agent, with no link), and every page's `runtime-url="/api/copilotkit"` 404s on Vite (no proxy or runtime for a Microsoft Agent Framework agent shown). Harness: `server.agents.ts` + the MS Agent Framework quickstart's `main.py`.
+- **#7** All MS Agent Framework agents: `add_agent_framework_fastapi_endpoint(app=app, agent=agent, path="/")` raises at startup with agent-framework-ag-ui 1.8 until `single_user=True` is added.
+- **#8** Prebuilt Components / Threads Drawer: `agent-id` "my-agent" / "support" that nothing registers (team doc note for Prebuilt Components).
+- **#9** Threads Drawer / Headless Threads: need the CopilotKit Intelligence platform (team doc note); Headless Threads' `server.ts` uses `agent` and `verifyAppSession` without defining them.
+- **#10** WebMCP: `OrderSearch.vue` calls `searchOrders()`, which the page never defines (team doc issue); stubbed in the harness.
+- **#11** Shared State: `create_shared_state_read_write_agent` uses `instructions=SYSTEM_PROMPT`, never shown; the streaming sample is introduced as "the LangChain (Python) version".
+- **#12** HITL Overview: the agent block uses `chat_client`, which it never builds.
+- **#13** Readables: the only frontend snippet is React (`YourComponent.tsx`, `"use client"`, `@copilotkit/react-core/v2`, `useState`) on the Vue page; the Python excerpt never calls `create_agent`. Harness: a Vue translation (ADDED) of the same `useAgentContext` call.
+- **#14** Sub-agents: no frontend code for the delegation log ("On the frontend, the delegation log is a reactive render of the `delegations` slot."); `create_subagents_agent(...)` and the supervisor are named but never shown; the text refers to "the Built-in Agent example" and "the LangGraph excerpt above".
+- **#15** Pausing the Agent for Input / Headless Interrupts: no backend is shown ("The backend instructs the model to call it"); both pages use `useHumanInTheLoop`, and the `useInterrupt` Approve / Cancel example is never mounted in the page's App.vue.
+- **#16** MCP Apps: `agents: { default: agent }` uses an undefined `agent`; the server URL is the `mcp.example.com` placeholder.
+- **#17** Governed Actions: no agent shown; `handleApproval` calls `executeSideEffect`, never defined.
+- **#18** Slots: two different snippets are both titled `SupportChat.vue`.
+
+## Build-only

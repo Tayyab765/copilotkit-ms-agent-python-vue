@@ -1,0 +1,434 @@
+{
+ "framework": "Microsoft Agent Framework (Python)",
+ "ui": "vue",
+ "repo": "copilotkit-ms-agent-python-vue",
+ "docBase": "https://docs.copilotkit.ai/vue/ms-agent-python/",
+ "versions": {
+  "@copilotkit/vue": "1.90.0",
+  "@copilotkit/runtime": "1.90.0",
+  "@ag-ui/client": "1.0.5",
+  "vue": "3.5.46",
+  "vite": "8.3.8",
+  "agent-framework-core": "1.26.0",
+  "agent-framework-ag-ui": "1.8.1",
+  "agent-framework-openai": "1.18.2"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Home Single Language",
+  "packageManager": "npm 12 (Node 24.21.0)"
+ },
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "Quickstart",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
+   "docPath": "",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    6
+   ],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "build-with-agents",
+   "label": "Build with agents",
+   "kind": "guide",
+   "group": null,
+   "child": false,
+   "docPath": "build-with-agents",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "prebuilt-components",
+   "label": "Prebuilt Components",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "prebuilt-components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    8
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working; note: agent-id my-agent never registered."
+   ],
+   "links": []
+  },
+  {
+   "id": "slots",
+   "label": "Slots (Subcomponents)",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    18
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "headless-ui",
+   "label": "Fully Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "threads-drawer",
+   "label": "Threads Drawer",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    8,
+    9
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working; needs the CopilotKit Intelligence platform."
+   ],
+   "links": []
+  },
+  {
+   "id": "headless-threads",
+   "label": "Headless Threads",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working; needs the CopilotKit Intelligence platform."
+   ],
+   "links": []
+  },
+  {
+   "id": "frontend-tools",
+   "label": "Frontend Tools",
+   "kind": "guide",
+   "group": "Basics",
+   "child": true,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    1
+   ],
+   "notes": [
+    "Issue: team doc ❌ Not Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "state-rendering",
+   "label": "State Rendering",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    2
+   ],
+   "notes": [
+    "Issue: team doc ❌ Not Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "mcp-apps",
+   "label": "MCP Apps",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/mcp-apps",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "shared-state-rendering",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    3
+   ],
+   "notes": [
+    "Issue: team doc ❌ Not working."
+   ],
+   "links": []
+  },
+  {
+   "id": "shared-state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    4
+   ],
+   "notes": [
+    "Issue: team doc ❌ Not Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "shared-state-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    5
+   ],
+   "notes": [
+    "Issue: team doc ❌ Not Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "hitl",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    12
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "headless-interrupts",
+   "label": "Headless Interrupts",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "governed-actions",
+   "label": "Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    17
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working."
+   ],
+   "links": []
+  },
+  {
+   "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity",
+   "child": true,
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): ✅ Working; issue: searchOrders() never defined."
+   ],
+   "links": []
+  },
+  {
+   "id": "readables",
+   "label": "Readables",
+   "kind": "guide",
+   "group": "Microsoft Agent Framework (Python)",
+   "child": true,
+   "docPath": "agent-app-context",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    13
+   ],
+   "notes": [
+    "Not in the team doc; owner (2026-12-10): ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": true,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): Working (no emoji) -> ✅."
+   ],
+   "links": []
+  },
+  {
+   "id": "inspector",
+   "label": "Inspector",
+   "kind": "guide",
+   "group": "Debugging",
+   "child": true,
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": [],
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "vs-code-extension",
+   "label": "VS Code Extension",
+   "kind": "guide",
+   "group": "Debugging",
+   "child": true,
+   "docPath": "vs-code-extension",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": [],
+   "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  }
+ ]
+}
