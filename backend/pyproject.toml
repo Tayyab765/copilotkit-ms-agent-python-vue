@@ -9,4 +9,7 @@ dependencies = [
     "uvicorn",
     "agent-framework-openai",
     "azure-identity",
+    # ADDED: Build with agents harness agent (build_with_agents.py): MCPStreamableHTTPTool needs mcp + tenacity
+    "mcp>=2.3.0",
+    "tenacity>=9.2.1",
 ]
