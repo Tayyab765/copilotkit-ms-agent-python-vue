@@ -66,6 +66,15 @@
    "/vue/ms-agent-python/troubleshooting/event-inspector"
   ],
   "/vue/ms-agent-python/human-in-the-loop/governed-actions": [],
-  "/vue/ms-agent-python/custom-look-and-feel/slots": []
+  "/vue/ms-agent-python/custom-look-and-feel/slots": [],
+  "/ms-agent-python/generative-ui/components/catalogs": [],
+  "/ms-agent-python/generative-ui/components/theming": [],
+  "/ms-agent-python/generative-ui/components/state-and-actions": [],
+  "/ms-agent-python/generative-ui/components/surfaces": [],
+  "/ms-agent-python/generative-ui/components/standard-catalog": [],
+  "/ms-agent-python/generative-ui/components": [],
+  "/ms-agent-python/generative-ui/components/transports": [],
+  "/ms-agent-python/generative-ui/components/markdown-mode": [],
+  "/ms-agent-python/generative-ui/components/from-a2ui": []
  }
 }

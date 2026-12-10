@@ -78,3 +78,32 @@ export const runRenderingInAppAction: PageActionHandler = async (page, config, r
   const done = await page.locator('[data-done]').filter({ hasText: 'Build a prototype' }).first().getAttribute('data-done').catch(() => null);
   if (done !== 'true') ctx.fail(`"Build a prototype" data-done is ${done} after the agent was asked to mark it done.`);
 };
+
+/** Two turns, surface last: the doc's prompt (when the agent answers it with a question), then the
+ * reader's one-line answer from `prompts[1]`; the surface (`selector`) must render after the second turn. */
+export const twoTurnSurfaceAction = (selector: string): PageActionHandler =>
+  async (page: Page, config, _root, ctx) => {
+    const [first, second] = config.prompts?.length ? config.prompts : [config.prompt, ''];
+    const assistant = page.locator('[data-testid="copilot-assistant-message"]');
+    const before = await assistant.count();
+    await sendPrompt(page, first, { timeoutMs: 20_000 });
+    const answered = await page
+      .waitForFunction(
+        ([sel, n]) => {
+          const msgs = document.querySelectorAll('[data-testid="copilot-assistant-message"]');
+          return !!document.querySelector(sel as string) || (msgs.length > (n as number) && (msgs[msgs.length - 1].textContent ?? '').trim().length > 2);
+        },
+        [selector, before] as const,
+        { timeout: 90_000 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    if (!answered) { ctx.fail('No reply to the first prompt'); return; }
+    if (!(await page.locator(selector).count()) && second) {
+      await sleep(2500);
+      await sendPrompt(page, second, { timeoutMs: 20_000 });
+    }
+    const ok = await page.locator(selector).first().waitFor({ state: 'visible', timeout: 90_000 }).then(() => true).catch(() => false);
+    if (!ok) ctx.fail(`No surface (${selector}) after the follow-up`);
+    else await glideTo(page, page.locator(selector).first(), 6000);
+  };

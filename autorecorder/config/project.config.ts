@@ -104,6 +104,8 @@ export const PROJECT: ProjectConfig = {
 
 /** Absolute doc URL for a page's `docPath`. */
 export function docUrlFor(docPath: string): string {
+  // HARNESS: a page outside docBaseUrl may give a full URL (the Declarative pages: /ms-agent-python/generative-ui/components/...).
+  if (/^https?:\/\//.test(docPath)) return docPath;
   return `${PROJECT.docBaseUrl.replace(/\/$/, '')}/${docPath.replace(/^\//, '')}`;
 }
 

@@ -32,6 +32,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 - The doc's ports 5173 / 8200 / 8000 are overridden.
 - Env files: `backend/.env` (`OPENAI_API_KEY`), `my-copilot-app/.env.intelligence` (`CPK_INTELLIGENCE_API_KEY`, Threads pages).
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
+- The Declarative pages (Components and surfaces + 8 sub-pages) live under /ms-agent-python/generative-ui/components with Vue tabs (not under /vue/ms-agent-python): their `docPath` is a full URL. They run on the quickstart agent on 8271 through the runtime's per-page prefixes, the page's own path for an existing setup ("Do step 3 only"), not its step 2 BuiltInAgent.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.
 

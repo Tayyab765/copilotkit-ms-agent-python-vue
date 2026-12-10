@@ -41,6 +41,18 @@ const RUNTIMES: Record<string, string> = {
   "/hitl": `${PAGES_URL}/hitl`,
   "/readables": `${PAGES_URL}/readables`,
   "/subagents": `${PAGES_URL}/subagents`,
+  // Declarative generative UI pages (/ms-agent-python/generative-ui/components/...). Their Vue tabs set up a BuiltInAgent
+  // (Components and surfaces, step 2); the page's own path for an existing setup is "Do step 3 only ... Your agent must
+  // pass the run's tools and context to its model": the MS Agent Framework quickstart agent (backend/main.py), which forwards them.
+  "/components": AGENT_URL,
+  "/surfaces": AGENT_URL,
+  "/catalogs": AGENT_URL,
+  "/standard-catalog": AGENT_URL,
+  "/state-and-actions": AGENT_URL,
+  "/theming": AGENT_URL,
+  "/transports": AGENT_URL,
+  "/markdown-mode": AGENT_URL,
+  "/from-a2ui": AGENT_URL,
 };
 
 const RUNTIME_OPTIONS: Record<string, Record<string, unknown>> = {};
@@ -57,6 +69,10 @@ RUNTIME_OPTIONS["/mcp-apps"] = {
     ],
   },
 };
+
+// doc (Transports, "Tool transport"): `generativeUI: true` on the CopilotRuntime, verbatim (the doc's
+// app/api/copilotkit/route.ts is a Next.js file; this harness's runtime is this Node server).
+RUNTIME_OPTIONS["/transports"] = { generativeUI: true };
 
 const listeners = Object.entries(RUNTIMES)
   .sort((a, b) => b[0].length - a[0].length)

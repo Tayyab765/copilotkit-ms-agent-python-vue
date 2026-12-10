@@ -13,6 +13,7 @@ import {
   runHeadlessUiAction,
   runRenderingInAppAction,
   runSlotsAction,
+  twoTurnSurfaceAction,
 } from './ms-agent.actions';
 
 /** Keys are page ids from `config/pages.config.ts`. Doctor flags any orphans. */
@@ -30,6 +31,16 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'headless-interrupts': clickThroughAction(/^Approve$/, 12_000),
   'governed-actions': clickThroughAction('Approve and run', 12_000),
   'shared-state-rendering': runRenderingInAppAction,
+  // Declarative generative UI pages: the agent often answers with the surface and no text, so wait for the surface
+  components: twoTurnSurfaceAction('.a2ui-surface table'),
+  transports: twoTurnSurfaceAction('.a2ui-surface table'),
+  surfaces: twoTurnSurfaceAction('main [data-generative-ui-surface] article'),
+  catalogs: runCardReplyAction,
+  'standard-catalog': runCardReplyAction,
+  theming: runCardReplyAction,
+  'from-a2ui': runCardReplyAction,
+  // State and actions: "Add to cart" runs the app's addToCart; the bound inCart prop then shows 1
+  'state-and-actions': clickThroughAction('Add to cart', 5_000),
 };
 
 /** Pages with no standard chat input: wait on what they do have, not the 30s input timeout. */

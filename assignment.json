@@ -429,6 +429,174 @@
    "notes": [],
    "links": [],
    "excluded": "Backend section of the docs sidebar: out of scope (QA-RULES §9)"
+  },
+  {
+   "id": "components",
+   "label": "Components and surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": false,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "notes": [
+    "Main sidebar (Generative UI > Declarative, Vue tab); not in the Vue sidebar. Runs on the framework's agent, not the page's step 2 BuiltInAgent.",
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "surfaces",
+   "label": "Surfaces",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19,
+    20
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "catalogs",
+   "label": "Catalogs",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19,
+    21
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "standard-catalog",
+   "label": "Standard catalog",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "notes": [
+    "Overview page only; the per-component pages are out of scope (owner, 2026-12-04).",
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "state-and-actions",
+   "label": "State and actions",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19,
+    22
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "theming",
+   "label": "Theming",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/theming",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "transports",
+   "label": "Transports",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/transports",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "markdown-mode",
+   "label": "Markdown mode",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
+  },
+  {
+   "id": "from-a2ui",
+   "label": "Adopt from A2UI",
+   "kind": "guide",
+   "group": "Declarative",
+   "child": true,
+   "docPath": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui",
+   "reachable": "sidebar",
+   "sidebarRoot": "ms-agent-python",
+   "status": "❌",
+   "findings": [
+    19,
+    23
+   ],
+   "notes": [
+    "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
+   ],
+   "links": []
   }
  ]
 }

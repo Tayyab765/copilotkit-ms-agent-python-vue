@@ -1,7 +1,7 @@
 # Findings: CopilotKit docs, Microsoft Agent Framework (Python) + Vue
 
-Open doc defects for https://docs.copilotkit.ai/vue/ms-agent-python (Vue 3 + Vite frontend, Microsoft Agent Framework Python backend). Page statuses come from the team QA doc (`team-testing-doc.docx`, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner. No probes were run to set statuses.
-Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, vue 3.5.46, vite 8.3.8, zod 4.6.7; agent-framework-core 1.26.0, agent-framework-ag-ui 1.8.1, agent-framework-openai 1.18.2, ag-ui-protocol 0.1.22, fastapi 0.162.7, uvicorn 0.56.0; Python 3.13.15, Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home Single Language. Docs: https://docs.copilotkit.ai/vue/ms-agent-python (snapshot 2026-12-10).
+Open doc defects for https://docs.copilotkit.ai/vue/ms-agent-python (Vue 3 + Vite frontend, Microsoft Agent Framework Python backend). Page statuses come from the team QA doc (`team-testing-doc.docx`, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner. No probes were run to set statuses, except for the Declarative pages (Components and surfaces + sub-pages, MS Agent main sidebar, Vue tab), which have no team-doc row for this column and were set from two probes each.
+Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, vue 3.5.46, vite 8.3.8, zod 4.6.7; agent-framework-core 1.26.0, agent-framework-ag-ui 1.8.1, agent-framework-openai 1.18.2, ag-ui-protocol 0.1.22, fastapi 0.162.7, uvicorn 0.56.0; Python 3.13.15, Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home Single Language. Docs: https://docs.copilotkit.ai/vue/ms-agent-python (snapshot 2026-12-10); the Declarative pages: https://docs.copilotkit.ai/ms-agent-python/generative-ui/components (read 2026-12-10).
 
 ## Dev blockers
 
@@ -30,6 +30,12 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, 
 - **Doc:** "Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangChain agent adds the entries through `CopilotKitMiddleware`." The page shows no Microsoft Agent Framework code that reads the context.
 - **Result:** team doc: not working.
 
+### [Components and surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components) (and Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode, Adopt from A2UI)
+
+- **#19** No generative UI renders with a Microsoft Agent Framework agent. The Vue tab sets up only a `BuiltInAgent` (step 2); for an existing agent the page says only:
+  **Doc:** "Already have CopilotKit running? Do step 3 only. ... Your agent must pass the run's tools and context to its model, as in step 2. For a LangChain Python agent, add `CopilotKitMiddleware`." Nothing says how to do that for Microsoft Agent Framework.
+  **Result:** on the MS Agent Framework quickstart agent (`add_agent_framework_fastapi_endpoint`) the model gets the `render_ui` tool but not the runtime's guide or catalog (133 input tokens vs ~23,800 on the AG2 harness for the same request); it invents operations and the runtime rejects them: `{"status":"rendered","applied":0,"rejected":[{"index":0,"reason":"operation needs \"version\":\"1.0\""}]}`. Nothing renders and no text reply comes; Markdown mode returns a plain HTML file instead of an `a2ui` block. All 9 pages, 2 of 2 probes each.
+
 ## Minor notes
 
 - **#6** Quickstart / all pages: the Vue quickstart sets up only `BuiltInAgent` (its callout says to use "your framework's quickstart" for an existing agent, with no link), and every page's `runtime-url="/api/copilotkit"` 404s on Vite (no proxy or runtime for a Microsoft Agent Framework agent shown). Harness: `server.agents.ts` + the MS Agent Framework quickstart's `main.py`.
@@ -45,5 +51,10 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, 
 - **#16** MCP Apps: `agents: { default: agent }` uses an undefined `agent`; the server URL is the `mcp.example.com` placeholder.
 - **#17** Governed Actions: no agent shown; `handleApproval` calls `executeSideEffect`, never defined.
 - **#18** Slots: two different snippets are both titled `SupportChat.vue`.
+
+- **#20** [Surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/surfaces): `FeaturedProducts.vue` imports `../product`, `../shop-ui` and `./ProductRow.vue`, which the page never shows (`shop-ui` is on the next page, Catalogs); no product source is given, so "Show me cheap running shoes" gets a question back (budget / no catalog); with products in a follow-up the agent swaps the Featured Products row.
+- **#21** [Catalogs](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/catalogs): `ProductCard`'s description says "Copy every value from a product of a tool result", but no page gives that tool; the products have to be given in the prompt.
+- **#22** [State and actions](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions): two separate `src/shop-ui.ts` snippets (state + `bind`, then `functions` + `events`) for the same `ProductCard` must be merged by hand; `useCartStore` (`./cart-store`) is never shown, the snippets leave out the `z`, `createGenerativeUI` and `ProductCard` imports, and the page's `ProductCard.vue` never renders the bound `inCart`.
+- **#23** [Adopt from A2UI](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/from-a2ui): the Vue "After" catalog uses `Airport`, `Arrow` and `z` without defining or importing them.
 
 ## Build-only
