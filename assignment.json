@@ -172,12 +172,12 @@
    "child": true,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     1
    ],
    "notes": [
-    "Issue: team doc ❌ Not Working."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -189,12 +189,12 @@
    "child": true,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     2
    ],
    "notes": [
-    "Issue: team doc ❌ Not Working."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -240,12 +240,12 @@
    "child": true,
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     3
    ],
    "notes": [
-    "Issue: team doc ❌ Not working."
+    "Team doc (2026-12-20): ✅ Working (was ❌). Team doc note: Agent State renders in UI but agent does not respond according to it."
    ],
    "links": []
   },
@@ -257,12 +257,12 @@
    "child": true,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "notes": [
-    "Issue: team doc ❌ Not Working."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
@@ -274,12 +274,12 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     5
    ],
    "notes": [
-    "Issue: team doc ❌ Not Working."
+    "Team doc (2026-12-20): ✅ Working (was ❌)."
    ],
    "links": []
   },
