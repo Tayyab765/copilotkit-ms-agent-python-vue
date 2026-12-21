@@ -1,7 +1,7 @@
 # Findings: CopilotKit docs, Microsoft Agent Framework (Python) + Vue
 
-Open doc defects for https://docs.copilotkit.ai/vue/ms-agent-python (Vue 3 + Vite frontend, Microsoft Agent Framework Python backend). Page statuses come from the team QA doc (`team-testing-doc.docx`, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner. No probes were run to set statuses, except for the Declarative pages (Components and surfaces + sub-pages, MS Agent main sidebar, Vue tab), which have no team-doc row for this column and were set from two probes each.
-Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, vue 3.5.46, vite 8.3.8, zod 4.6.7; agent-framework-core 1.26.0, agent-framework-ag-ui 1.8.1, agent-framework-openai 1.18.2, ag-ui-protocol 0.1.22, fastapi 0.162.7, uvicorn 0.56.0; Python 3.13.15, Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home Single Language. Docs: https://docs.copilotkit.ai/vue/ms-agent-python (snapshot 2026-12-10); the Declarative pages: https://docs.copilotkit.ai/ms-agent-python/generative-ui/components (read 2026-12-10).
+Open doc defects for https://docs.copilotkit.ai/vue/ms-agent-python (Vue 3 + Vite frontend, Microsoft Agent Framework Python backend). Page statuses come from the team QA doc (`team-testing-doc.docx`, Microsoft-agent-framework (Python) > Guides (Vue)); pages it does not cover were set ✅ by the owner. No probes were run to set statuses, except for State Rendering and Agent Read-Only Context (two probes each, 2026-12-21, which overrule the team doc) and the Declarative pages (Components and surfaces + sub-pages, MS Agent main sidebar, Vue tab), which have no team-doc row for this column and were set from two probes each.
+Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, vue 3.5.46, vite 8.3.8, zod 4.6.7; agent-framework-core 1.29.0, agent-framework-ag-ui 1.9.0, agent-framework-openai 1.19.1, ag-ui-protocol 1.0.0, fastapi 0.162.7, uvicorn 0.58.0; Python 3.13.15, Node 24.21.0, npm 12.2.0; Microsoft Windows 11 Home Single Language. Docs: https://docs.copilotkit.ai/vue/ms-agent-python (snapshot 2026-12-10); the Declarative pages: https://docs.copilotkit.ai/ms-agent-python/generative-ui/components (read 2026-12-10).
 
 ## Dev blockers
 
@@ -11,9 +11,10 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, 
 - **Result:** team doc: not working. **Confirmed by harness:** the agent only imports with an ADDED `backend/tools.py` and an ADDED `create_tool_rendering_agent`.
 
 ### [State Rendering](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/state-rendering)
-**#2 Team doc: ❌ Not Working.**
-- **Doc:** the Vue panel reads `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number };`. The agent the page shows (`shared_state_streaming.py`, `PREDICT_STATE_CONFIG` → `document`) only ever writes `document`, and it uses `instructions=SYSTEM_PROMPT`, which the page never defines.
-- **Result:** team doc: not working. The UI's state keys are never written by the agent shown.
+**#2 The progress panel never changes: the agent on the page writes a different state key from the one the UI reads.**
+- **Doc:** `ResearchProgress.vue` reads `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number };`. The page's agent (`shared_state_streaming.py`) streams only `document`: `PREDICT_STATE_CONFIG = {"document": {"tool": "write_document", "tool_argument": "document"}}`. The page promises: "The status line and the progress bar change while the agent runs, and the draft text grows as the tokens arrive."
+- **Result:** the panel stays on "Idle" with an empty progress bar and no draft, while the agent streams `STATE_DELTA {"op":"replace","path":"/document",...}` and ends with `STATE_SNAPSHOT {"document":"The sky appears blue ..."}`. No error is shown. 2 of 2 probes (2026-12-21).
+- **Also missing:** `instructions=SYSTEM_PROMPT` is never defined on the page (ADDED in the harness), and nothing shows how to register the agent as `researcher`.
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/rendering-in-app)
 **#3 Team doc: ❌ Not working.**
@@ -26,9 +27,9 @@ Stack: @copilotkit/vue 1.90.0, @copilotkit/runtime 1.90.0, @ag-ui/client 1.0.5, 
 - **Result:** team doc: not working.
 
 ### [Agent Read-Only Context](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/agent-readonly)
-**#5 Team doc: ❌ Not Working.**
-- **Doc:** "Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangChain agent adds the entries through `CopilotKitMiddleware`." The page shows no Microsoft Agent Framework code that reads the context.
-- **Result:** team doc: not working.
+**#5 The agent never sees the context, so it cannot name the workspace.**
+- **Doc:** "Ask the agent which workspace is active. It answers `northstar`." On how the agent gets the value, the page says only: "Sent to the agent with every run. The Built-in Agent adds each entry to its system prompt. A Python LangChain agent adds the entries through `CopilotKitMiddleware`." It shows no Microsoft Agent Framework code and does not say that any is needed.
+- **Result:** the agent (the MS Agent Framework quickstart's) replies "I can’t see which workspace is active from here. You can check the workspace switcher in your app." The browser does send the entry (`context: [{"description":"Active workspace","value":"northstar"}]`), but it does not reach the model. No error is shown. 2 of 2 probes (2026-12-21).
 
 ### [Components and surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components) (and Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode, Adopt from A2UI)
 

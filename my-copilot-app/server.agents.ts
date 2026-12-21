@@ -35,8 +35,8 @@ const RUNTIMES: Record<string, string> = {
   "/build-with-agents": `${PAGES_URL}/build-with-agents`,
   "/shared-state": `${PAGES_URL}/shared-state`,
   "/shared-state-streaming": `${PAGES_URL}/shared-state-streaming`,
-  // State Rendering shows the State Streaming page's agent (shared_state_streaming.py blocks)
-  "/state-rendering": `${PAGES_URL}/shared-state-streaming`,
+  // State Rendering: the page's own shared_state_streaming.py blocks (backend/b_state_rendering.py)
+  "/state-rendering": `${PAGES_URL}/state-rendering`,
   "/tool-rendering": `${PAGES_URL}/tool-rendering`,
   "/hitl": `${PAGES_URL}/hitl`,
   "/readables": `${PAGES_URL}/readables`,

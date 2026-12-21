@@ -349,13 +349,13 @@
    "id": "state-rendering",
    "label": "State Rendering",
    "group": "Generative UI",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/state-rendering",
    "route": "/state-rendering",
    "prompt": "Write a short three sentence draft about why the sky is blue.",
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the UI reads status/draft/completed/total but the page's agent writes only `document`; the panel stays on Idle (2/2 probes, 2026-12-21). Overrules the team doc's ✅ of 2026-12-20."
    ],
    "findings": [
     2
@@ -372,9 +372,9 @@
      "endLine": 12
     },
     {
-     "path": "backend/c_shared_state_streaming.py",
+     "path": "backend/b_state_rendering.py",
      "startLine": 1,
-     "endLine": 96
+     "endLine": 108
     }
    ]
   },
@@ -504,13 +504,13 @@
    "id": "shared-state-readonly",
    "label": "Agent Read-Only Context",
    "group": "Shared state",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/agent-readonly",
    "route": "/shared-state-readonly",
-   "prompt": "Which workspace am I in right now?",
+   "prompt": "Which workspace is active?",
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the useAgentContext value never reaches the MS Agent Framework model (no backend step on the page); the agent cannot name the workspace (2/2 probes, 2026-12-21). Overrules the team doc's ✅ of 2026-12-20."
    ],
    "findings": [
     5

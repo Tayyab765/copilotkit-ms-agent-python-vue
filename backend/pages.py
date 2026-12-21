@@ -12,6 +12,7 @@ app = FastAPI()  # ADDED
 mount(app, "/build-with-agents", lambda: __import__("build_with_agents").create_build_with_agents_agent(), "pages")
 mount(app, "/shared-state", lambda: __import__("c_shared_state").create_shared_state_read_write_agent(chat_client), "pages")
 mount(app, "/shared-state-streaming", lambda: __import__("c_shared_state_streaming").create_shared_state_streaming_agent(chat_client), "pages")
+mount(app, "/state-rendering", lambda: __import__("b_state_rendering").create_shared_state_streaming_agent(chat_client), "pages")
 mount(app, "/hitl", attr("c_hitl", "agent"), "pages")
 mount(app, "/readables", lambda: __import__("a_app_context").create_agent(chat_client), "pages")
 mount(app, "/subagents", lambda: __import__("c_subagents").create_subagents_agent(chat_client), "pages")

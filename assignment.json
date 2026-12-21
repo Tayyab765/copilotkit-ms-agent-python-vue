@@ -4,14 +4,14 @@
  "repo": "copilotkit-ms-agent-python-vue",
  "docBase": "https://docs.copilotkit.ai/vue/ms-agent-python/",
  "versions": {
-  "@copilotkit/vue": "1.90.0",
-  "@copilotkit/runtime": "1.90.0",
-  "@ag-ui/client": "1.0.5",
+  "@copilotkit/vue": "1.93.1",
+  "@copilotkit/runtime": "1.93.1",
+  "@ag-ui/client": "1.0.6",
   "vue": "3.5.46",
   "vite": "8.3.8",
-  "agent-framework-core": "1.26.0",
-  "agent-framework-ag-ui": "1.8.1",
-  "agent-framework-openai": "1.18.2"
+  "agent-framework-core": "1.29.0",
+  "agent-framework-ag-ui": "1.9.0",
+  "agent-framework-openai": "1.19.1"
  },
  "testedContext": {
   "os": "Microsoft Windows 11 Home Single Language",
@@ -189,12 +189,12 @@
    "child": true,
    "docPath": "generative-ui/state-rendering",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     2
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the UI reads status/draft/completed/total but the page's agent writes only `document`; the panel stays on Idle (2/2 probes, 2026-12-21). Overrules the team doc's ✅ of 2026-12-20."
    ],
    "links": []
   },
@@ -274,12 +274,12 @@
    "child": true,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     5
    ],
    "notes": [
-    "Team doc (2026-12-20): ✅ Working (was ❌)."
+    "Issue: the useAgentContext value never reaches the MS Agent Framework model (no backend step on the page); the agent cannot name the workspace (2/2 probes, 2026-12-21). Overrules the team doc's ✅ of 2026-12-20."
    ],
    "links": []
   },
