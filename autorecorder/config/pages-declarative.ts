@@ -57,7 +57,7 @@ export const PAGES_DECLARATIVE: PageDefinition[] = [
     docPath: `${DOC}/components/state-and-actions`, route: '/state-and-actions',
     ideFile: `${D}/state-and-actions/shop-ui.ts`, startLine: 1, endLine: 33,
     extraTabs: [{ filePath: `${D}/state-and-actions/components/ProductCard.vue`, startLine: 1, endLine: 27 }, { filePath: `${D}/state-and-actions/CartFunctions.vue`, startLine: 1, endLine: 11 }],
-    prompt: 'Show a ProductCard for the product with productId "trail-1" named Trail Runner.',
+    prompt: 'Show me a product card for the Trail Runner shoe, product id trail-runner.',
     waitAfterPromptMs: 5000,
     expectUi: [
       { name: 'card-in-cart', selector: 'article [data-in-cart]', text: 'In cart: 1' },

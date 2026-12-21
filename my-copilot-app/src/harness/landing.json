@@ -904,7 +904,7 @@
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/components/state-and-actions",
    "route": "/state-and-actions",
-   "prompt": "Show a ProductCard for the product with productId \"trail-1\" named Trail Runner.",
+   "prompt": "Show me a product card for the Trail Runner shoe, product id trail-runner.",
    "notes": [
     "Issue: the MS Agent Framework agent never gets the render_ui guide/catalog (the page gives no MS setup); operations are rejected and nothing renders (2/2 probes, 2026-12-10)."
    ],
