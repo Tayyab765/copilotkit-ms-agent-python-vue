@@ -11,7 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "@ag-ui/client": "1.0.6",
+    "@ag-ui/client": "1.0.7",
     "@copilotkit/runtime": "1.93.1",
     "@copilotkit/vue": "1.93.1",
     "@tanstack/ai": "^1.4.0",
