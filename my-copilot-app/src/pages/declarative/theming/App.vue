@@ -10,7 +10,7 @@ const theme: GenerativeUITheme = {
 </script>
 
 <template>
-  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8270, /theming prefix = HttpAgent to the MS Agent Framework quickstart agent on 8271 (backend/main.py). -->
+  <!-- CHANGED: doc runtime-url="/api/copilotkit" 404s on Vite; harness runtime 8270, /theming prefix = HttpAgent to the MS Agent Framework agent on 8272 /genui-components (backend/b_genui_components.py). -->
   <CopilotKitProvider runtime-url="http://localhost:8270/theming/api/copilotkit" :generativeUI="{ ui: standardUI, theme }">
     <slot />
   </CopilotKitProvider>

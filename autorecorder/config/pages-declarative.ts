@@ -1,7 +1,7 @@
 /**
  * Page group "declarative": the Declarative generative UI pages (Components and surfaces and its sub-pages).
  * They sit in the Microsoft Agent Framework sidebar (https://docs.copilotkit.ai/ms-agent-python, Generative UI > Declarative) with a Vue tab,
- * not under /vue/ms-agent-python, so docPath is a full URL. Each route runs on the MS Agent Framework runtime (server.agents.ts 8270, HttpAgent to the quickstart agent on 8271, backend/main.py): the page's own path for an
+ * not under /vue/ms-agent-python, so docPath is a full URL. Each route runs on the MS Agent Framework runtime (server.agents.ts 8270, HttpAgent to the context-passing agent on 8272 /genui-components, backend/b_genui_components.py, FINDINGS.md #19): the page's own path for an
  * existing setup ("Do step 3 only ... Your agent must pass the run's tools and context to its model"), not the
  * BuiltInAgent of its step 2.
  */
@@ -9,7 +9,7 @@ import { type PageDefinition } from '../core/types';
 
 const D = 'my-copilot-app/src/pages/declarative';
 const DOC = 'https://docs.copilotkit.ai/ms-agent-python/generative-ui';
-const AGENT = { filePath: 'backend/main.py', startLine: 35, endLine: 46 };
+const AGENT = { filePath: 'backend/b_genui_components.py', startLine: 1, endLine: 25 };
 
 export const PAGES_DECLARATIVE: PageDefinition[] = [
   {

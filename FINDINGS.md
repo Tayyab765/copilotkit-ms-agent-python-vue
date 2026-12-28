@@ -33,9 +33,12 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, 
 
 ### [Components and surfaces](https://docs.copilotkit.ai/ms-agent-python/generative-ui/components) (and Surfaces, Catalogs, Standard catalog, State and actions, Theming, Transports, Markdown mode, Adopt from A2UI)
 
-- **#19** No generative UI renders with a Microsoft Agent Framework agent. The Vue tab sets up only a `BuiltInAgent` (step 2); for an existing agent the page says only:
+- **#19** No generative UI renders with the Microsoft Agent Framework quickstart agent. Works with the fix below. The Vue tab sets up only a `BuiltInAgent` (step 2); for an existing agent the page says only:
   **Doc:** "Already have CopilotKit running? Do step 3 only. ... Your agent must pass the run's tools and context to its model, as in step 2. For a LangChain Python agent, add `CopilotKitMiddleware`." Nothing says how to do that for Microsoft Agent Framework.
-  **Result:** on the MS Agent Framework quickstart agent (`add_agent_framework_fastapi_endpoint`) the model gets the `render_ui` tool but not the runtime's guide or catalog (133 input tokens vs ~23,800 on the AG2 harness for the same request); it invents operations and the runtime rejects them: `{"status":"rendered","applied":0,"rejected":[{"index":0,"reason":"operation needs \"version\":\"1.0\""}]}`. Nothing renders and no text reply comes; Markdown mode returns a plain HTML file instead of an `a2ui` block. All 9 pages, 2 of 2 probes each.
+  **Result:** on the MS Agent Framework quickstart agent (`add_agent_framework_fastapi_endpoint`) the model gets the `render_ui` tool but not the runtime's guide or catalog (133 input tokens vs ~23,800 on the AG2 harness for the same request); it invents operations and the runtime rejects them: `{"status":"rendered","applied":0,"rejected":[{"index":0,"reason":"operation needs \"version\":\"1.0\""}]}`. Nothing renders and no text reply comes; Markdown mode returns a plain HTML file instead of an `a2ui` block. All 9 pages, 2 of 2 probes each (2026-12-10).
+  **Fix (in the harness, as on AG2 and Deep Agents):** the pages' runtimes in `my-copilot-app/server.agents.ts` point at `backend/b_genui_components.py` (8272 `/genui-components`): the Readables page's `ContextAwareAgent` (context entries into a system message) with step 2's system prompt. All 9 pages then render (2 of 2 probes each, 2026-12-28), so they are ✅.
+  For the docs: in the "Do step 3 only" path, say that a Microsoft Agent Framework agent must pass the context on, and show or link this code.
+  The page's prompt "Compare the Starter, Team, and Enterprise plans in a table" still gets a question back first; the table renders once the reader answers.
 
 ## Minor notes
 

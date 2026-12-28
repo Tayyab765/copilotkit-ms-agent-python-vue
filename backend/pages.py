@@ -16,4 +16,6 @@ mount(app, "/state-rendering", lambda: __import__("b_state_rendering").create_sh
 mount(app, "/hitl", attr("c_hitl", "agent"), "pages")
 mount(app, "/readables", lambda: __import__("a_app_context").create_agent(chat_client), "pages")
 mount(app, "/subagents", lambda: __import__("c_subagents").create_subagents_agent(chat_client), "pages")
+# Components and surfaces + sub-pages: passes the run's context (render_ui guide) to the model (FINDINGS.md #19)
+mount(app, "/genui-components", lambda: __import__("b_genui_components").create_genui_components_agent(chat_client), "pages")
 mount(app, "/tool-rendering", lambda: __import__("b_tool_rendering").create_tool_rendering_agent(chat_client), "pages")

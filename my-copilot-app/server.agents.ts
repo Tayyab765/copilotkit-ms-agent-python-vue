@@ -42,17 +42,19 @@ const RUNTIMES: Record<string, string> = {
   "/readables": `${PAGES_URL}/readables`,
   "/subagents": `${PAGES_URL}/subagents`,
   // Declarative generative UI pages (/ms-agent-python/generative-ui/components/...). Their Vue tabs set up a BuiltInAgent
-  // (Components and surfaces, step 2); the page's own path for an existing setup is "Do step 3 only ... Your agent must
-  // pass the run's tools and context to its model": the MS Agent Framework quickstart agent (backend/main.py), which forwards them.
-  "/components": AGENT_URL,
-  "/surfaces": AGENT_URL,
-  "/catalogs": AGENT_URL,
-  "/standard-catalog": AGENT_URL,
-  "/state-and-actions": AGENT_URL,
-  "/theming": AGENT_URL,
-  "/transports": AGENT_URL,
-  "/markdown-mode": AGENT_URL,
-  "/from-a2ui": AGENT_URL,
+  // (Components and surfaces, step 2); for an existing setup the page says "Do step 3 only ... Your agent must pass the
+  // run's tools and context to its model". The quickstart agent (backend/main.py) does not pass the context, so nothing
+  // renders on it (FINDINGS.md #19). FIX, as in the AG2 and Deep Agents harnesses: a framework agent that passes both on
+  // (backend/b_genui_components.py).
+  "/components": `${PAGES_URL}/genui-components`,
+  "/surfaces": `${PAGES_URL}/genui-components`,
+  "/catalogs": `${PAGES_URL}/genui-components`,
+  "/standard-catalog": `${PAGES_URL}/genui-components`,
+  "/state-and-actions": `${PAGES_URL}/genui-components`,
+  "/theming": `${PAGES_URL}/genui-components`,
+  "/transports": `${PAGES_URL}/genui-components`,
+  "/markdown-mode": `${PAGES_URL}/genui-components`,
+  "/from-a2ui": `${PAGES_URL}/genui-components`,
 };
 
 const RUNTIME_OPTIONS: Record<string, Record<string, unknown>> = {};
