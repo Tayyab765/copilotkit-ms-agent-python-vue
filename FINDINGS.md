@@ -13,18 +13,13 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, 
 ### [State Rendering](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/state-rendering)
 **#2 The progress panel never changes: the agent on the page writes a different state key from the one the UI reads.**
 - **Doc:** `ResearchProgress.vue` reads `type ResearchState = { status?: string; draft?: string; completed?: number; total?: number };`. The page's agent (`shared_state_streaming.py`) streams only `document`: `PREDICT_STATE_CONFIG = {"document": {"tool": "write_document", "tool_argument": "document"}}`. The page promises: "The status line and the progress bar change while the agent runs, and the draft text grows as the tokens arrive."
-- **Result:** the panel stays on "Idle" with an empty progress bar and no draft, while the agent streams `STATE_DELTA {"op":"replace","path":"/document",...}` and ends with `STATE_SNAPSHOT {"document":"The sky appears blue ..."}`. No error is shown. 2 of 2 probes (2026-12-21).
+- **Result:** the panel stays on "Idle" with an empty progress bar and no draft, while the agent streams `STATE_DELTA {"op":"replace","path":"/document",...}` and ends with `STATE_SNAPSHOT {"document":"The sky appears blue ..."}`. No error is shown. 2 of 2 probes fail (2026-12-21, and again 2026-12-28 with the doc unchanged).
 - **Also missing:** `instructions=SYSTEM_PROMPT` is never defined on the page (ADDED in the harness), and nothing shows how to register the agent as `researcher`.
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/rendering-in-app)
 **#3 Team doc: ❌ Not working.**
 - **Doc:** "Ask the agent to mark the prototype item as done. The item's `data-done` changes to `true` on the canvas without a page reload." The page shows only the Vue canvas. For the agent it says "the same agent" and links Shared State, whose agent writes only `notes` (via `set_notes`).
 - **Result:** team doc: not working. No agent on either page writes the canvas's `items`.
-
-### [State Streaming](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/streaming)
-**#4 Team doc: ❌ Not Working.**
-- **Doc:** `create_shared_state_streaming_agent` passes `instructions=SYSTEM_PROMPT,  # tells the model to call write_document`; `SYSTEM_PROMPT` is never shown.
-- **Result:** team doc: not working.
 
 ### [Agent Read-Only Context](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/agent-readonly)
 **#5 The agent never sees the context, so it cannot name the workspace.**
@@ -42,6 +37,7 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, 
 
 ## Minor notes
 
+- **#4** [State Streaming](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/streaming): the agent uses `instructions=SYSTEM_PROMPT,  # tells the model to call write_document`, but the page never defines `SYSTEM_PROMPT`; a short one is ADDED in the harness, and the draft then streams as documented.
 - **#6** Quickstart / all pages: the Vue quickstart sets up only `BuiltInAgent` (its callout says to use "your framework's quickstart" for an existing agent, with no link), and every page's `runtime-url="/api/copilotkit"` 404s on Vite (no proxy or runtime for a Microsoft Agent Framework agent shown). Harness: `server.agents.ts` + the MS Agent Framework quickstart's `main.py`.
 - **#7** All MS Agent Framework agents: `add_agent_framework_fastapi_endpoint(app=app, agent=agent, path="/")` raises at startup with agent-framework-ag-ui 1.8 until `single_user=True` is added.
 - **#8** Prebuilt Components / Threads Drawer: `agent-id` "my-agent" / "support" that nothing registers (team doc note for Prebuilt Components).
