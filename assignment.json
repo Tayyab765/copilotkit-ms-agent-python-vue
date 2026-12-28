@@ -279,7 +279,7 @@
     5
    ],
    "notes": [
-    "Issue: the useAgentContext value never reaches the MS Agent Framework model (no backend step on the page); the agent cannot name the workspace (2/2 probes, 2026-12-21). Overrules the team doc's ✅ of 2026-12-20."
+    "Issue: the useAgentContext value never reaches the MS Agent Framework model (no backend step on the page); the agent cannot name the workspace (2/2 probes, 2026-12-21; again 2/2 on 2026-12-28). Overrules the team doc's ✅ of 2026-12-20."
    ],
    "links": []
   },
