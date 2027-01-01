@@ -741,13 +741,14 @@
    "id": "subagents",
    "label": "Sub-agents",
    "group": "Agent capabilities",
-   "status": "✅",
+   "status": "❌",
    "reachable": "sidebar",
    "docUrl": "https://docs.copilotkit.ai/vue/ms-agent-python/multi-agent/subagents",
    "route": "/subagents",
    "prompt": "Write a short paragraph about why the sky is blue.",
    "notes": [
-    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): Working (no emoji) -> ✅."
+    "Issue: the live delegation log has no Vue code (the Code tab frontend is React only), and every sub-agent call fails (\"bound to a different event loop\").",
+    "Team doc: Working."
    ],
    "findings": [
     14
@@ -756,7 +757,7 @@
     {
      "path": "backend/c_subagents.py",
      "startLine": 273,
-     "endLine": 348
+     "endLine": 464
     },
     {
      "path": "my-copilot-app/src/pages/SubagentsApp.vue",

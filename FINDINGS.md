@@ -35,6 +35,12 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, 
   For the docs: in the "Do step 3 only" path, say that a Microsoft Agent Framework agent must pass the context on, and show or link this code.
   The page's prompt "Compare the Starter, Team, and Enterprise plans in a table" still gets a question back first; the table renders once the reader answers.
 
+### [Sub-agents](https://docs.copilotkit.ai/vue/ms-agent-python/multi-agent/subagents)
+**#14 The delegation log has no Vue code, and every sub-agent call fails.**
+- **Doc:** "On the frontend, the delegation log is a reactive render of the `delegations` slot" is followed by no Vue code, and the Code tab's frontend files are React. The supervisor (`create_subagents_agent`) is not in the snippets, but the Code tab's `subagents_agent.py` has it. The text also refers to "the Built-in Agent example" and "the LangGraph excerpt above".
+- **Result:** the log has to be written by hand for Vue.
+- **Error (backend):** with the Code tab's `subagents_agent.py` verbatim, `research_agent`, `writing_agent` and `critique_agent` all fail: `ChatClientException: ... <asyncio.locks.Event object ...> is bound to a different event loop`, or the run hangs on the first sub-agent (2 runs, 2027-01-01). `_invoke_sub_agent` uses `asyncio.run` in a worker thread on the supervisor's chat client.
+
 ## Minor notes
 
 - **#4** [State Streaming](https://docs.copilotkit.ai/vue/ms-agent-python/shared-state/streaming): the agent uses `instructions=SYSTEM_PROMPT,  # tells the model to call write_document`, but the page never defines `SYSTEM_PROMPT`; a short one is ADDED in the harness, and the draft then streams as documented.
@@ -46,7 +52,6 @@ Stack: @copilotkit/vue 1.93.1, @copilotkit/runtime 1.93.1, @ag-ui/client 1.0.6, 
 - **#11** Shared State: `create_shared_state_read_write_agent` uses `instructions=SYSTEM_PROMPT`, never shown; the streaming sample is introduced as "the LangChain (Python) version".
 - **#12** HITL Overview: the agent block uses `chat_client`, which it never builds.
 - **#13** Readables: the only frontend snippet is React (`YourComponent.tsx`, `"use client"`, `@copilotkit/react-core/v2`, `useState`) on the Vue page; the Python excerpt never calls `create_agent`. Harness: a Vue translation (ADDED) of the same `useAgentContext` call.
-- **#14** Sub-agents: no frontend code for the delegation log ("On the frontend, the delegation log is a reactive render of the `delegations` slot."); `create_subagents_agent(...)` and the supervisor are named but never shown; the text refers to "the Built-in Agent example" and "the LangGraph excerpt above".
 - **#15** Pausing the Agent for Input / Headless Interrupts: no backend is shown ("The backend instructs the model to call it"); both pages use `useHumanInTheLoop`, and the `useInterrupt` Approve / Cancel example is never mounted in the page's App.vue.
 - **#16** MCP Apps: `agents: { default: agent }` uses an undefined `agent`; the server URL is the `mcp.example.com` placeholder.
 - **#17** Governed Actions: no agent shown; `handleApproval` calls `executeSideEffect`, never defined.

@@ -394,12 +394,13 @@
    "child": true,
    "docPath": "multi-agent/subagents",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     14
    ],
    "notes": [
-    "Team doc (Microsoft-agent-framework (Python) > Guides (Vue)): Working (no emoji) -> ✅."
+    "Issue: the live delegation log has no Vue code (the Code tab frontend is React only), and every sub-agent call fails (\"bound to a different event loop\").",
+    "Team doc: Working."
    ],
    "links": []
   },
